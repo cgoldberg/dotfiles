@@ -70,10 +70,11 @@ PY_VERSIONS=(
 
 # setup pyenv and make installed versions global
 py_setup() {
-    [[ -d "${HOME}/.pyenv" ]] || return 0
+    if [ ! -d "${HOME}/.pyenv" ]; then
+        return 1
+    fi
     export PYENV_ROOT="${HOME}/.pyenv"
     export PATH="${PYENV_ROOT}/bin:${PATH}"
-    command -v pyenv >/dev/null 2>&1 || return 0
     eval "$(pyenv init - bash)"
     local v versions
     local -a installed=()
@@ -656,8 +657,8 @@ update-pyenv() {
         echo "installed $(python3 --version)"
         echo
         echo "updating pip..."
-        PIP_REQUIRE_VIRTUALENV=false python3 -m pip install --upgrade \
-            --upgrade-strategy=eager pip
+        PIP_REQUIRE_VIRTUALENV=false \
+            python3 -m pip install --upgrade --upgrade-strategy=eager pip
         echo
     done
     pyenv rehash
@@ -670,6 +671,34 @@ update-pyenv() {
     pyenv global
     echo
     ok "done updating pythons"
+}
+
+
+# update pip for every installed python interpreter
+update-pips() {
+    local v versions
+    local -a installed=()
+    versions=$(pyenv versions --bare) || return 1
+    for v in "${PY_VERSIONS[@]}"; do
+        for ver in $versions; do
+            if [[ "${v}" == pypy* && "${ver}" == "${v}"* ]] ||
+               [[ "${v}" == *t && "${ver}" == "${v%t}".*t ]] ||
+               [[ "${v}" != *t && "$v" != pypy* && "${ver}" == "${v}".* ]]; then
+                installed+=("${v}")
+                break
+            fi
+        done
+    done
+    for v in "${installed[@]}"; do
+        local py_cmd
+        if [[ "${v}" == pypy* ]]; then
+            py_cmd="${v}"
+        else
+            py_cmd="python${v}"
+        fi
+        PIP_REQUIRE_VIRTUALENV=false \
+            "${py_cmd}" -m pip install --upgrade --upgrade-strategy=eager pip
+    done
 }
 
 

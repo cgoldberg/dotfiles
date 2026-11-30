@@ -944,7 +944,8 @@ update-uv-tools() {
         deactivate
     fi
     echo "upgrading pip..."
-    PIP_REQUIRE_VIRTUALENV=false python -m pip install --upgrade --upgrade-strategy=eager pip
+    PIP_REQUIRE_VIRTUALENV=false \
+        python -m pip install --upgrade --upgrade-strategy=eager pip
     if [[ "${OSTYPE}" == "linux"* ]]; then
         echo "upgrading uv..."
         uv self update
