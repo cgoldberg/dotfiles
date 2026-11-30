@@ -483,12 +483,17 @@ renew-inode() {
 }
 
 
-# get latest tox and tox-uv package versions from pypi
-get-tox-version() {
-    local pkg version
+# update tox.ini in current directory with latest tox and tox-uv versions
+update-tox-ini-version() {
+    local pkg version file="tox.ini"
+    if [ ! -f "${file}" ]; then
+        err "${file} not found"
+        return 1
+    fi
     for pkg in "tox" "tox-uv"; do
-        version="$(curl -s https://pypi.org/pypi/${pkg}/json | jq -r '.info.version')"
-        echo "${pkg}: ${version}"
+        version="$(curl -s "https://pypi.org/pypi/${pkg}/json" | jq -r '.info.version')"
+        echo "Updating ${pkg} to ${version}"
+        sed -i -E "s/^([[:space:]]*${pkg}==).*/\1${version}/" "${file}"
     done
 }
 
