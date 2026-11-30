@@ -499,13 +499,15 @@ update-tox-ini-version() {
         if grep -qE "^[[:space:]]*${pkg}==${version}$" "${file}"; then
             continue
         fi
-        ok "updating ${pkg} to ${version}"
+        echo "updating ${pkg} to ${version}"
         sed -i -E "s/^([[:space:]]*${pkg}==).*/\1${version}/" "${file}"
         updated=true
     done
     if [ "${found}" == false ]; then
-        err "tox and tox-uv package versions not found in ${file}"
-    elif [ "${updated}" == false ]; then
+        err "${file} does not specify package versions"
+    elif [ "${updated}" == true ]; then
+        ok "${file} updated"
+    else
         ok "${file} is already up to date"
     fi
 }
