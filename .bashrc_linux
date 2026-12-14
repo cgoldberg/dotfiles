@@ -641,7 +641,7 @@ update-pyenv() {
     pyenv doctor
     ok "verified"
     echo
-    local minor_versions=( $(pyenv versions --bare | \grep "${py_version}") )
+    local minor_versions=( $(pyenv versions --bare) )
     for minor_version in "${minor_versions[@]}"; do
         echo "uninstalling Python ${minor_version}..."
         pyenv uninstall --force "${minor_version}"
@@ -666,7 +666,7 @@ update-pyenv() {
     pip-uninstall-all
     update-uv-tools
     echo
-    pyenv global ${PY_VERSIONS[*]}
+    pyenv global "${PY_VERSIONS[@]}"
     echo "global python versions installed:"
     pyenv global
     echo
