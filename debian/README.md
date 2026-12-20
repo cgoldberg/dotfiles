@@ -117,9 +117,9 @@ sudo apt install \
 
 ----
 
-## Configure Pipewire to allow more audio sample rates
+## Configure PipeWire to allow more audio sample rates
 
-- make a cinfig directory:
+- make a config directory:
   - `mkdir -p ~/.config/pipewire/pipewire.conf.d`
 - create new config file:
   - `~/.config/pipewire/pipewire.conf.d/10-audio-rates.conf`
