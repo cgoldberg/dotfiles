@@ -108,12 +108,40 @@ bluetooth support, thunderbolt support, etc)
 
 ----
 
-## Install fonts
+## Install extra fonts
 
 ```
 sudo apt install \
     fonts-hack fonts-inconsolata fonts-noto fonts-ubuntu fonts-ubuntu-console
 ```
+
+----
+
+## Configure Pipewire to allow more audio sample rates
+
+- make a cinfig directory:
+  - `mkdir -p ~/.config/pipewire/pipewire.conf.d`
+- create new config file:
+  - `~/.config/pipewire/pipewire.conf.d/10-audio-rates.conf`
+- config file contents:
+
+```
+context.properties = {
+    default.clock.allowed-rates = [
+        44100
+        48000
+        88200
+        96000
+        176400
+        192000
+        352800
+        384000
+    ]
+}
+```
+
+- restart services:
+  - `systemctl --user restart pipewire pipewire-pulse wireplumber`
 
 ----
 
