@@ -117,12 +117,12 @@ sudo apt install \
 
 ----
 
-## Configure PipeWire to allow more audio sample rates
+## Configure PipeWire to allow sample-rate switching
 
 - make a config directory:
   - `mkdir -p ~/.config/pipewire/pipewire.conf.d`
 - create new config file:
-  - `~/.config/pipewire/pipewire.conf.d/10-audio-rates.conf`
+  - `~/.config/pipewire/pipewire.conf.d/10-audio.conf`
 - config file contents:
 
 ```
