@@ -68,7 +68,7 @@ sudo systemctl mask apt-daily-upgrade.timer
 ```
 sudo apt install \
     audacious bash-completion build-essential cifs-utils curl git gvfs-backends \
-    htop libfuse2 nano pavucontrol python-is-python3 smplayer
+    htop libfuse2 nano pavucontrol pulseaudio-utils python-is-python3 smplayer
 
 ```
 

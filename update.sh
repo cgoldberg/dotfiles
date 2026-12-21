@@ -158,7 +158,6 @@ LINUX_SCRIPTS=(
     "./bin/sysinfo"
     "./bin/test-data-xfer-nas-to-nas"
     "./bin/test-data-xfer-local-to-nas"
-    "./bin/toggle-audio-sink"
     "./bin/verify-backup-nas"
 )
 GIT_SCRIPTS=(
