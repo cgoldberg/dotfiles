@@ -87,6 +87,31 @@ bluetooth support, thunderbolt support, etc)
 
 ----
 
+## Disable GNOME autostart applications
+
+```
+mkdir -p ~/.config/autostart
+
+for file in \
+  geoclue-demo-agent.desktop \
+  org.gnome.SettingsDaemon.Wwan.desktop \
+  org.gnome.SettingsDaemon.Sharing.desktop \
+  org.gnome.SettingsDaemon.Smartcard.desktop \
+  org.gnome.SettingsDaemon.PrintNotifications.desktop \
+  xdg-user-dirs.desktop \
+  xdg-user-dirs-kde.desktop
+do
+  if [ -f "/etc/xdg/autostart/$file" ]; then
+    cp "/etc/xdg/autostart/${file}" ~/.config/autostart/
+    sed -i '/^Hidden=/d' ~/.config/autostart/"${file}"
+    echo 'Hidden=true' >> ~/.config/autostart/"${file}"
+    echo "Disabled: ${file}"
+  fi
+done
+```
+
+----
+
 ## Install Flatpak support
 
 - install Flatpak:
