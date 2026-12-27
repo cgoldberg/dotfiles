@@ -1,5 +1,4 @@
 # ~/.bashrc
-
 # ============================================================================
 # Bash shell configuration
 # Corey Goldberg (https://github.com/cgoldberg)
