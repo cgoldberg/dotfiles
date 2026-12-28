@@ -257,11 +257,6 @@ fi
 alias ebrc="edit ${HOME}/.bashrc"
 
 
-# open github website in default browser
-alias github="web https://github.com/${GITHUB_USERNAME}"
-alias gist="web https://gist.github.com/${GITHUB_USERNAME}"
-
-
 # python
 alias py="python"
 
