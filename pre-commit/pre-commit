@@ -1,28 +1,47 @@
 #!/usr/bin/env bash
+# ============================================================================
+# Run global pre-commit hooks
+# Corey Goldberg (https://github.com/cgoldberg)
+# ============================================================================
+
 
 CONFIG="${HOME}/.config/pre-commit/global-pre-commit-config.yaml"
+
 BOLD="\e[1m"
 GREEN="\e[32m"
 RED="\e[31m"
 WHITE="\e[97m"
 RESET="\e[0m"
 
+if [[ ! -f "${CONFIG}" ]]; then
+    echo -e "${RED}ERROR: Pre-commit config not found: ${CONFIG}${RESET}" >&2
+    exit 1
+fi
+
+repo=$(basename "$(git rev-parse --show-toplevel 2>/dev/null)")
+
 echo
-echo -e "${BOLD}${WHITE}running pre-commit hooks...${RESET}"
+echo -e "${BOLD}${GREEN}»${RESET} ${BOLD}${WHITE}"\
+"running pre-commit hooks ${RESET}${BOLD}${GREEN}»${RESET} "\
+"${BOLD}${WHITE}${repo}${RESET}"
+
 start=$(date +%s%3N)
-pre-commit run --config "${CONFIG}"
+pre-commit run --config "${CONFIG}" --show-diff-on-failure
 status=$?
 end=$(date +%s%3N)
 elapsed_ms=$((end - start))
 elapsed_s=$(awk "BEGIN {printf \"%.2f\", ${elapsed_ms} / 1000}")
-if [ "${status}" -eq 0 ]; then
+
+if [[ "${status}" -eq 0 ]]; then
     marker="✓"
     color="${GREEN}"
 else
     marker="✗"
     color="${RED}"
 fi
-echo -en "${BOLD}${color}${marker}${RESET} "
-echo -e "${BOLD}${WHITE}pre-commit checks finished in: ${elapsed_s}s${RESET}"
+
+echo -e "${BOLD}${color}${marker}${RESET} "\
+"${BOLD}${WHITE}pre-commit checks finished in: ${elapsed_s}s${RESET}"
 echo
-exit ${status}
+
+exit "${status}"
