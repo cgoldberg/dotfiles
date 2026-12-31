@@ -52,6 +52,8 @@ export LANGUAGE="en_US"
 export PAGER="/usr/bin/less"
 export LESS="--LONG-PROMPT --RAW-CONTROL-CHARS --no-init --quit-at-eof --quit-if-one-screen --quit-on-intr"
 export GITHUB_USERNAME="cgoldberg"
+export DEBFULLNAME="Corey Goldberg"
+export DEBEMAIL="1113081+cgoldberg@users.noreply.github.com"
 export PIP_DISABLE_PIP_VERSION_CHECK=true
 export PIP_REQUIRE_VIRTUALENV=true
 export DO_NOT_TRACK=true
@@ -923,6 +925,7 @@ clean-rust() {
 # update all rust toolchains and binaries that are installed with cargo
 update-rust-bins() {
     echo "updating rust toolchains and installed binaries..."
+    rustup default stable
     rustup update
     echo
     cargo install-update --all
