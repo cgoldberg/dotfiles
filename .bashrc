@@ -851,6 +851,7 @@ clean-py() {
         htmlcov
         venv
         wheelhouse
+        .pybuild
         .tox
         .venv
         .*_cache
